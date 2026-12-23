@@ -881,7 +881,7 @@ const touchy=matchMedia('(pointer:coarse)').matches;
 TutorialKit.init({key:'tidebreaker_tutorial', lang:'en', sfx:k=>chime(k==='done'?988:660), theme:{
   font:'"Barlow",system-ui,sans-serif', bg:'rgba(7,22,30,.92)', ink:'#eef4f3', accent:'#ffb547', on:'#1b1206', line:'1px solid rgba(238,244,243,.16)', radius:'8px'}});
 // the bubble sits under the HUD on tall screens and between the thumbs on wide ones
-const spot={ get side(){ return innerWidth>innerHeight?'bottom':'top'; }, get gap(){ return innerWidth>innerHeight?(touchy&&innerWidth<800?104:16):132; } };
+const spot={ get side(){ return innerWidth>innerHeight?'bottom':'top'; }, get gap(){ return innerWidth>innerHeight?(touchy&&innerWidth<800?104:16):innerWidth>720?186:132; } };
 const lesson=o=>Object.defineProperties(o, Object.getOwnPropertyDescriptors(spot));
 function markOnScreen(){ // the two buoys of the next mark, as a box on the screen
   const p=gates[S.next].buoys.map(b=>tmp.set(b.position.x,2,b.position.z).project(camera).clone());
